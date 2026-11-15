@@ -609,12 +609,10 @@ const Wishlist = () => {
 				{isLoading && <LoadingSpinner className="m-auto" />}
 				{isSuccess && wishlist && (
 					<>
-						<div className="flex items-start justify-between gap-x-3">
-							<p className={cn("font-medium [overflow-wrap:anywhere]", isOwner ? "pt-[0.3rem]" : "")}>
-								{wishlist.title}
-							</p>
+						<div className="flex gap-x-6">
+							<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+								<p className={cn("font-medium [overflow-wrap:anywhere]")}>{wishlist.title}</p>
 
-							<div className="flex gap-x-3 items-center">
 								{type && (
 									<Badge variant={"secondary"}>
 										<Tooltip tooltip={type.description}>
@@ -622,125 +620,125 @@ const Wishlist = () => {
 										</Tooltip>
 									</Badge>
 								)}
+							</div>
 
-								<div>
-									<DropdownMenu>
-										<DropdownMenuTrigger asChild>
-											<Button size={"icon"} variant={"ghost"}>
-												<EllipsisVertical />
-											</Button>
-										</DropdownMenuTrigger>
-										<DropdownMenuContent align="end">
-											{isOwner && (
-												<DropdownMenuItem
-													onClick={() => setIsEditDialogOpen(true)}
-													className="flex justify-between items-center"
-												>
-													<span>Edit</span>
-													<EditIcon />
-												</DropdownMenuItem>
-											)}
+							<div className="ml-auto">
+								<DropdownMenu>
+									<DropdownMenuTrigger asChild>
+										<Button size={"icon"} variant={"ghost"}>
+											<EllipsisVertical />
+										</Button>
+									</DropdownMenuTrigger>
+									<DropdownMenuContent align="end">
+										{isOwner && (
 											<DropdownMenuItem
-												onClick={() => setIsShareDialogOpen(true)}
+												onClick={() => setIsEditDialogOpen(true)}
 												className="flex justify-between items-center"
 											>
-												<span>Share</span>
-												<Share2Icon />
+												<span>Edit</span>
+												<EditIcon />
 											</DropdownMenuItem>
-											{type?.id === inviteType && (
-												<>
-													<DropdownMenuItem
-														onClick={() => setIsInviteDialogOpen(true)}
-														className="flex justify-between items-center"
-													>
-														<span>Add users</span>
-														<UserRoundPlus />
-													</DropdownMenuItem>
-
-													<DropdownMenuItem
-														onClick={() => setIsUninviteDialogOpen(true)}
-														className="flex justify-between items-center"
-													>
-														<span>View/Remove users</span>
-														<UserRound />
-													</DropdownMenuItem>
-												</>
-											)}
-											{isOwner && (
+										)}
+										<DropdownMenuItem
+											onClick={() => setIsShareDialogOpen(true)}
+											className="flex justify-between items-center"
+										>
+											<span>Share</span>
+											<Share2Icon />
+										</DropdownMenuItem>
+										{type?.id === inviteType && (
+											<>
 												<DropdownMenuItem
-													onClick={() => setIsDeleteDialogOpen(true)}
+													onClick={() => setIsInviteDialogOpen(true)}
 													className="flex justify-between items-center"
 												>
-													<span>Delete</span>
-													<DeleteIcon />
+													<span>Add users</span>
+													<UserRoundPlus />
 												</DropdownMenuItem>
-											)}
-										</DropdownMenuContent>
-									</DropdownMenu>
 
-									<Dialog
-										open={isEditDialogOpen}
-										onOpenChange={() => setIsEditDialogOpen(!isEditDialogOpen)}
-									>
-										<DialogTrigger></DialogTrigger>
-										<DialogContent>
-											<DialogHeader>
-												<DialogTitle>Edit wishlist</DialogTitle>
-											</DialogHeader>
-											<WishlistForm
-												config={{
-													open: isEditDialogOpen,
-													values: wishlistValues,
-													onSubmit: onSubmitWishlist,
-													submitButtonTitle: "Save",
-												}}
-											/>
-										</DialogContent>
-									</Dialog>
+												<DropdownMenuItem
+													onClick={() => setIsUninviteDialogOpen(true)}
+													className="flex justify-between items-center"
+												>
+													<span>View/Remove users</span>
+													<UserRound />
+												</DropdownMenuItem>
+											</>
+										)}
+										{isOwner && (
+											<DropdownMenuItem
+												onClick={() => setIsDeleteDialogOpen(true)}
+												className="flex justify-between items-center"
+											>
+												<span>Delete</span>
+												<DeleteIcon />
+											</DropdownMenuItem>
+										)}
+									</DropdownMenuContent>
+								</DropdownMenu>
 
-									<Dialog
-										open={isShareDialogOpen}
-										onOpenChange={() => setIsShareDialogOpen(!isShareDialogOpen)}
-									>
-										<DialogTrigger></DialogTrigger>
-										<DialogContent>
-											<DialogHeader>
-												<DialogTitle>Share wishlist</DialogTitle>
-											</DialogHeader>
-											<div className="flex flex-col gap-y-4">
-												<p className="">{getShareLink()}</p>
-												<div className="ml-auto">
-													<CopyLinkButton textToCopy={getShareLink()} />
-												</div>
+								<Dialog
+									open={isEditDialogOpen}
+									onOpenChange={() => setIsEditDialogOpen(!isEditDialogOpen)}
+								>
+									<DialogTrigger></DialogTrigger>
+									<DialogContent>
+										<DialogHeader>
+											<DialogTitle>Edit wishlist</DialogTitle>
+										</DialogHeader>
+										<WishlistForm
+											config={{
+												open: isEditDialogOpen,
+												values: wishlistValues,
+												onSubmit: onSubmitWishlist,
+												submitButtonTitle: "Save",
+											}}
+										/>
+									</DialogContent>
+								</Dialog>
+
+								<Dialog
+									open={isShareDialogOpen}
+									onOpenChange={() => setIsShareDialogOpen(!isShareDialogOpen)}
+								>
+									<DialogTrigger></DialogTrigger>
+									<DialogContent>
+										<DialogHeader>
+											<DialogTitle>Share wishlist</DialogTitle>
+										</DialogHeader>
+										<div className="flex flex-col gap-y-4">
+											<p className="">{getShareLink()}</p>
+											<div className="ml-auto">
+												<CopyLinkButton textToCopy={getShareLink()} />
 											</div>
-										</DialogContent>
-									</Dialog>
+										</div>
+									</DialogContent>
+								</Dialog>
 
-									<InviteDialog
-										wishlist={wishlist}
-										open={isInviteDialogOpen}
-										onOpenChange={setIsInviteDialogOpen}
-									/>
+								<InviteDialog
+									wishlist={wishlist}
+									open={isInviteDialogOpen}
+									onOpenChange={setIsInviteDialogOpen}
+								/>
 
-									<UninviteDialog
-										wishlist={wishlist}
-										open={isUninviteDialogOpen}
-										onOpenChange={setIsUninviteDialogOpen}
-									/>
+								<UninviteDialog
+									wishlist={wishlist}
+									open={isUninviteDialogOpen}
+									onOpenChange={setIsUninviteDialogOpen}
+								/>
 
-									<DeleteDialog
-										title="Delete wishlist"
-										description="Are you sure you want to permanently delete this wishlist and all
+								<DeleteDialog
+									title="Delete wishlist"
+									description="Are you sure you want to permanently delete this wishlist and all
 													its items?"
-										cancelText="No, keep it"
-										deleteText="Yes, delete it"
-										onDelete={() => {
-											if (wishlist) deleteWishlist(wishlist.id);
-										}}
-										open={isDeleteDialogOpen}
-										onOpenChange={setIsDeleteDialogOpen}
-									/>
-								</div>
+									cancelText="No, keep it"
+									deleteText="Yes, delete it"
+									onDelete={() => {
+										if (wishlist) deleteWishlist(wishlist.id);
+									}}
+									open={isDeleteDialogOpen}
+									onOpenChange={setIsDeleteDialogOpen}
+								/>
 							</div>
 						</div>
 
