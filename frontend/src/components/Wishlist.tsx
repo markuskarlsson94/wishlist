@@ -614,20 +614,22 @@ const Wishlist = () => {
 							<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 								<p className={cn("font-medium [overflow-wrap:anywhere]")}>{wishlist.title}</p>
 
-								{type && (
-									<Badge variant={"secondary"}>
-										<Tooltip tooltip={type.description}>
-											<p className="text-nowrap">{type.name}</p>
-										</Tooltip>
-									</Badge>
-								)}
+								<div className="flex flex-wrap gap-x-3 gap-y-2">
+									{type && (
+										<Badge variant={"secondary"}>
+											<Tooltip tooltip={type.description}>
+												<p className="text-nowrap">{type.name}</p>
+											</Tooltip>
+										</Badge>
+									)}
 
-								{type?.id === inviteType && invitations && (
-									<Badge
-										variant={"secondary"}
-										className="text-nowrap"
-									>{`${invitations.length} ${invitations.length === 1 ? "member" : "members"}`}</Badge>
-								)}
+									{type?.id === inviteType && invitations && (
+										<Badge
+											variant={"secondary"}
+											className="text-nowrap"
+										>{`${invitations.length} ${invitations.length === 1 ? "member" : "members"}`}</Badge>
+									)}
+								</div>
 							</div>
 
 							<div className="ml-auto">
