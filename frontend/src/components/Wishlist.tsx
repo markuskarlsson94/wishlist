@@ -654,7 +654,7 @@ const Wishlist = () => {
 											<span>Share</span>
 											<Share2Icon />
 										</DropdownMenuItem>
-										{type?.id === inviteType && (
+										{isOwner && type?.id === inviteType && (
 											<>
 												<DropdownMenuItem
 													onClick={() => setIsInviteDialogOpen(true)}
