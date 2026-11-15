@@ -541,6 +541,7 @@ const Wishlist = () => {
 	const formattedTypes = types.map((t) => getFormattedType(t));
 	const [type, setType] = useState<WishlistTypeInfoType | undefined>(undefined);
 	const [errorOpen, setErrorOpen] = useState(false);
+	const { invitations } = useGetInvitations(id);
 
 	const isSuccess = isSuccessWishlist && isSuccessItems;
 	const isLoading = isLoadingWishlist || isLoadingItems;
@@ -619,6 +620,13 @@ const Wishlist = () => {
 											<p className="text-nowrap">{type.name}</p>
 										</Tooltip>
 									</Badge>
+								)}
+
+								{type?.id === inviteType && invitations && (
+									<Badge
+										variant={"secondary"}
+										className="text-nowrap"
+									>{`${invitations.length} ${invitations.length === 1 ? "member" : "members"}`}</Badge>
 								)}
 							</div>
 
