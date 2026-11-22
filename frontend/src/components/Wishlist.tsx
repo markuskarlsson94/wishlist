@@ -662,7 +662,7 @@ const Wishlist = () => {
 													onClick={() => setIsInviteDialogOpen(true)}
 													className="flex justify-between items-center"
 												>
-													<span>Add users</span>
+													<span>Add members</span>
 													<UserRoundPlus />
 												</DropdownMenuItem>
 
