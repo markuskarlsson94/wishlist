@@ -475,7 +475,7 @@ const InvitedUser = ({ wishlist, userId }: { wishlist: WishlistType; userId: num
 		);
 };
 
-const UninviteDialog = ({
+const ManageInvitationsDialog = ({
 	wishlist,
 	open,
 	onOpenChange,
@@ -536,7 +536,7 @@ const Wishlist = () => {
 	const [isEditDialogOpen, setIsEditDialogOpen] = useState<boolean>(false);
 	const [isShareDialogOpen, setIsShareDialogOpen] = useState<boolean>(false);
 	const [isInviteDialogOpen, setIsInviteDialogOpen] = useState<boolean>(false);
-	const [isUninviteDialogOpen, setIsUninviteDialogOpen] = useState<boolean>(false);
+	const [isManageInvitationsDialogOpen, setIsManageInvitationsDialogOpen] = useState<boolean>(false);
 	const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState<boolean>(false);
 	const formattedTypes = types.map((t) => getFormattedType(t));
 	const [type, setType] = useState<WishlistTypeInfoType | undefined>(undefined);
@@ -667,10 +667,10 @@ const Wishlist = () => {
 												</DropdownMenuItem>
 
 												<DropdownMenuItem
-													onClick={() => setIsUninviteDialogOpen(true)}
+													onClick={() => setIsManageInvitationsDialogOpen(true)}
 													className="flex justify-between items-center"
 												>
-													<span>View/Remove users</span>
+													<span>Manage members</span>
 													<UserRound />
 												</DropdownMenuItem>
 											</>
@@ -731,10 +731,10 @@ const Wishlist = () => {
 									onOpenChange={setIsInviteDialogOpen}
 								/>
 
-								<UninviteDialog
+								<ManageInvitationsDialog
 									wishlist={wishlist}
-									open={isUninviteDialogOpen}
-									onOpenChange={setIsUninviteDialogOpen}
+									open={isManageInvitationsDialogOpen}
+									onOpenChange={setIsManageInvitationsDialogOpen}
 								/>
 
 								<DeleteDialog
