@@ -636,7 +636,7 @@ const wishlistService = {
 		},
 
 		getByWishlistId: async (user, wishlistId) => {
-			if (!(await canManageWishlist(user, wishlistId))) {
+			if (!(await canViewWishlist(user, wishlistId))) {
 				throw new ErrorMessage(errorMessages.wishlistNotFound);
 			}
 
