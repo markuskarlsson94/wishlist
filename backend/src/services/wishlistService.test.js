@@ -487,6 +487,8 @@ describe("invite wishlists", () => {
 
 	it("should persist invite list even after changing type", async () => {
 		await wishlistService.update(user1, wishlistId, { type: hiddenType() });
+		await wishlistService.update(user1, wishlistId, { type: friendType() });
+		await wishlistService.update(user1, wishlistId, { type: publicType() });
 		await wishlistService.update(user1, wishlistId, { type: inviteType() });
 
 		let invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
