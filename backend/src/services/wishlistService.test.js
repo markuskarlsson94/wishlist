@@ -465,33 +465,45 @@ describe("invite wishlists", () => {
 
 		await wishlistService.invitations.add(user1, wishlistId, user2Id);
 		await wishlistService.invitations.add(admin, wishlistId, user3Id);
+
+		await db.wishlist.invitations.remove(wishlistId, user2Id);
+		await db.wishlist.invitations.remove(wishlistId, user3Id);
 	});
 
-	it("should only allow owner and admin to see invited users", async () => {
+	it("should only allow owner, invited users, and admin to see invited users", async () => {
+		await db.wishlist.invitations.add(wishlistId, user2Id);
+
+		let invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
+		expect(invitations.length).toBe(1);
+		expect(invitations.includes(user2Id)).toBeTruthy();
+
+		invitations = await wishlistService.invitations.getByWishlistId(user2, wishlistId);
+		expect(invitations.length).toBe(1);
+		expect(invitations.includes(user2Id)).toBeTruthy();
+
 		await expect(
 			(async () => {
-				await wishlistService.invitations.getByWishlistId(user2, wishlistId);
+				await wishlistService.invitations.getByWishlistId(user3, wishlistId);
 			})(),
 		).rejects.toThrowError(errorMessages.wishlistNotFound.message);
 
-		let invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
-		expect(invitations.length).toBe(2);
-		expect(invitations.includes(user2Id)).toBeTruthy();
-		expect(invitations.includes(user3Id)).toBeTruthy();
-
 		invitations = await wishlistService.invitations.getByWishlistId(admin, wishlistId);
-		expect(invitations.length).toBe(2);
+		expect(invitations.length).toBe(1);
 		expect(invitations.includes(user2Id)).toBeTruthy();
-		expect(invitations.includes(user3Id)).toBeTruthy();
 	});
 
 	it("should persist invite list even after changing type", async () => {
+		await db.wishlist.invitations.add(wishlistId, user3Id);
+
+		let invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
+		expect(invitations.length).toBe(2);
+
 		await wishlistService.update(user1, wishlistId, { type: hiddenType() });
 		await wishlistService.update(user1, wishlistId, { type: friendType() });
 		await wishlistService.update(user1, wishlistId, { type: publicType() });
 		await wishlistService.update(user1, wishlistId, { type: inviteType() });
 
-		let invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
+		invitations = await wishlistService.invitations.getByWishlistId(user1, wishlistId);
 		expect(invitations.length).toBe(2);
 		expect(invitations.includes(user2Id)).toBeTruthy();
 		expect(invitations.includes(user3Id)).toBeTruthy();
