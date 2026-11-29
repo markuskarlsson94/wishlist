@@ -25,8 +25,8 @@ export const getFormattedType = (type: WishlistTypeType): WishlistTypeInfoType =
 		case "invite":
 			return {
 				id: type.id,
-				name: "Invite",
-				description: "Invite-wishlist can only be seen by users that you add on the invite list",
+				name: "Members only",
+				description: "Members only-wishlist can only be seen by users that you invite",
 			};
 		case "hidden":
 			return { id: type.id, name: "Private", description: "Private wishlists can only be seen by you" };
