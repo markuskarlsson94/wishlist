@@ -46,7 +46,7 @@ const Home = () => {
 	const features = [
 		{
 			description: "Build your wishlists in seconds",
-			descriptionSmall: "Control who can see them: Everyone, your friends, or just you",
+			descriptionSmall: "Have complete control over who can access them",
 			image: "./../../wishlist.png",
 		},
 		{
