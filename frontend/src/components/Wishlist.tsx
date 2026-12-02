@@ -495,6 +495,9 @@ const ManageInvitationsDialog = ({
 	onOpenChange: (open: boolean) => void;
 }) => {
 	const { invitations } = useGetInvitations(wishlist.id);
+	const { userId } = useAuth();
+
+	const isOwner = wishlist.owner === userId;
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
@@ -509,7 +512,7 @@ const ManageInvitationsDialog = ({
 					style={{ maxHeight: "200px" }}
 				>
 					{invitations?.map((i: number) => (
-						<InvitedUser wishlist={wishlist} userId={i} key={i} />
+						<InvitedUser wishlist={wishlist} userId={i} showRemoveButton={isOwner} key={i} />
 					))}
 					{invitations?.length === 0 && (
 						<p className="m-auto text-2xl font-medium text-gray-300 py-6">No invited users</p>
