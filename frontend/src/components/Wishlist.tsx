@@ -446,7 +446,15 @@ const InviteDialog = ({
 	);
 };
 
-const InvitedUser = ({ wishlist, userId }: { wishlist: WishlistType; userId: number }) => {
+const InvitedUser = ({
+	wishlist,
+	userId,
+	showRemoveButton,
+}: {
+	wishlist: WishlistType;
+	userId: number;
+	showRemoveButton: boolean;
+}) => {
 	const { user } = useGetUser(userId);
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
@@ -460,9 +468,11 @@ const InvitedUser = ({ wishlist, userId }: { wishlist: WishlistType; userId: num
 							<p className="[overflow-wrap:anywhere]">{`${user.firstName} ${user.lastName}`}</p>
 						</div>
 					</NavLink>
-					<Button className="ml-auto" onClick={() => setDialogOpen(true)}>
-						Remove
-					</Button>
+					{showRemoveButton && (
+						<Button className="ml-auto" onClick={() => setDialogOpen(true)}>
+							Remove
+						</Button>
+					)}
 				</div>
 
 				<UninviteAlertDialog
