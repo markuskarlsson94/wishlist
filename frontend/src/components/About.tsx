@@ -21,8 +21,8 @@ const About = () => {
 
 				<p>
 					As a wishlist owner you have control over who can see the wishlist. You can select to have it
-					visible to every user, just your friends, or only you. This can be changed at any time in the
-					wishlist settings.
+					visible to every user, your friends, specific users, or only you. This can be changed at any time in
+					the wishlist settings.
 				</p>
 
 				<p>
