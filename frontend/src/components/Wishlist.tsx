@@ -669,21 +669,23 @@ const Wishlist = () => {
 											<span>Share</span>
 											<Share2Icon />
 										</DropdownMenuItem>
-										{isOwner && type?.id === inviteType && (
+										{type?.id === inviteType && (
 											<>
-												<DropdownMenuItem
-													onClick={() => setIsInviteDialogOpen(true)}
-													className="flex justify-between items-center"
-												>
-													<span>Add members</span>
-													<UserRoundPlus />
-												</DropdownMenuItem>
+												{isOwner && (
+													<DropdownMenuItem
+														onClick={() => setIsInviteDialogOpen(true)}
+														className="flex justify-between items-center"
+													>
+														<span>Add members</span>
+														<UserRoundPlus />
+													</DropdownMenuItem>
+												)}
 
 												<DropdownMenuItem
 													onClick={() => setIsManageInvitationsDialogOpen(true)}
 													className="flex justify-between items-center"
 												>
-													<span>Manage members</span>
+													<span>{isOwner ? "Manage members" : "View members"}</span>
 													<UserRound />
 												</DropdownMenuItem>
 											</>
